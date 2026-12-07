@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoDrive — Каталог</title>
+    <link rel="icon" type="image/png" href="images/fav.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header_container">
+            <a class="header_nav" href="index.html"><img src="images/logo.png" alt="Логотип MotoDrive"></a>
+            <nav aria-label="Основное меню">
+                <ul class="header_list">
+                    <li class="header_list-item"><a href="index.html">Главная</a></li>
+                    <li class="header_list-item"><a href="catalog.html" aria-current="page">Каталог</a></li>
+                    <li class="header_list-item"><a href="action.html">Корзина</a> <span class="cart-count" id="cart-count" hidden>0</span></li>
+                    <li class="header_list-item"><a href="contacts.html">Контакты</a></li>
+                    <li class="header_list-item"><a href="login.html" id="auth-link">Войти</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h1>Каталог товаров</h1>
+
+        <details class="notice">
+            <summary>Какие права нужны для мотоцикла</summary>
+            <ul>
+                <li><strong>M</strong> — мопеды и лёгкие квадрициклы (двигатель до 50 см³).</li>
+                <li><strong>A1</strong> — мотоциклы с двигателем до 125 см³ и мощностью до 11 кВт.</li>
+                <li><strong>A</strong> — мотоциклы с двигателем более 125 см³.</li>
+            </ul>
+        </details>
+
+        <form id="filter-form" class="filter-panel" role="search" novalidate>
+            <div class="filter-field">
+                <label for="search-input">Поиск</label>
+                <input type="search" id="search-input" placeholder="Поиск по названию…" autocomplete="off">
+            </div>
+            <div class="filter-field">
+                <label for="category-filter">Категория товаров</label>
+                <select id="category-filter">
+                    <option value="all">Все категории</option>
+                    <option value="moto">Мотоциклы и мопеды</option>
+                    <option value="gear">Экипировка</option>
+                    <option value="parts">Запчасти и расходники</option>
+                </select>
+            </div>
+            <div class="filter-field">
+                <label for="license-filter">Категория прав</label>
+                <select id="license-filter">
+                    <option value="all">Любая</option>
+                    <option value="M">M — мопеды</option>
+                    <option value="A1">A1 — до 125 см³</option>
+                    <option value="A">A — свыше 125 см³</option>
+                </select>
+            </div>
+            <div class="filter-field">
+                <label for="engine-max">Объём двигателя до, см³</label>
+                <input type="text" id="engine-max" inputmode="numeric" placeholder="например, 250" autocomplete="off" aria-describedby="engine-max-error">
+                <span class="error-msg" id="engine-max-error"></span>
+            </div>
+            <div class="filter-field">
+                <label for="price-max">Цена до, ₽</label>
+                <input type="text" id="price-max" inputmode="numeric" placeholder="например, 20000" autocomplete="off" aria-describedby="price-max-error">
+                <span class="error-msg" id="price-max-error"></span>
+            </div>
+            <div class="filter-field">
+                <label for="sort-select">Сортировка</label>
+                <select id="sort-select">
+                    <option value="default">По умолчанию</option>
+                    <option value="price-asc">Сначала дешевле</option>
+                    <option value="price-desc">Сначала дороже</option>
+                    <option value="name">По названию</option>
+                </select>
+            </div>
+        </form>
+
+        <p id="catalog-status" class="status-msg is-loading" role="status">Загрузка каталога…</p>
+        <p id="empty-message" class="empty-msg" hidden>Ничего не найдено. Измените условия поиска.</p>
+
+        <section aria-label="Список товаров">
+            <div class="items-grid" id="catalog-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MotoDrive. Все права защищены.</p>
+    </footer>
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>

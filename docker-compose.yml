@@ -1,0 +1,17 @@
+# Локальный запуск в Docker:  docker compose up --build
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: production
+      SECRET_KEY: ${SECRET_KEY:-local-docker-secret-change-me}
+      COOKIE_SECURE: "false"   # локально сайт открывается по http
+      DEMO_USER_EMAIL: ${DEMO_USER_EMAIL:-demo@motodrive.ru}
+      DEMO_USER_PASSWORD: ${DEMO_USER_PASSWORD:-Demo12345}
+    volumes:
+      - ./data:/data
+
+volumes:
+  motodrive-data:

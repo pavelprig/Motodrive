@@ -1,0 +1,524 @@
+/*  1. Сброс и база */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #121212;
+    color: #fff8f8;
+    line-height: 1.6;
+}
+
+a {
+    color: #4cd95a;
+}
+
+img {
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: 3px solid #1bb628;
+    outline-offset: 2px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* 2. Шапка  */
+.header {
+    background-color: #f9f7f7;
+    color: #000;
+    padding: 15px 0;
+}
+
+.header_container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.header_nav img {
+    height: 40px;
+    max-width: 100%;
+    display: block;
+}
+
+.header_list {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 10px 30px;
+}
+
+.header_list-item a {
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.header_list-item a:hover,
+.header_list-item a[aria-current="page"] {
+    color: #138020;
+}
+
+.cart-count {
+    display: inline-block;
+    min-width: 20px;
+    padding: 0 6px;
+    border-radius: 10px;
+    background: #138020;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* 3. Контент и заголовки */
+main {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    min-height: 60vh;
+}
+
+h1, h2 {
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    border-bottom: 2px solid #1bb628;
+    padding-bottom: 10px;
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.section-title {
+    margin-top: 40px;
+}
+
+/* 4. Курс валют (API) */
+.currency-box,
+.status-msg {
+    background-color: #1a1a1a;
+    color: #fff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    border-left: 4px solid #1bb628;
+    font-size: 16px;
+}
+
+.currency-box.is-loading::before,
+.status-msg.is-loading::before {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 10px;
+    border: 2px solid #555;
+    border-top-color: #1bb628;
+    border-radius: 50%;
+    vertical-align: -2px;
+    animation: spin 0.8s linear infinite;
+}
+
+.currency-box.is-error,
+.status-msg.is-error {
+    color: #ff8a65;
+    border-left-color: #ff4500;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 5. Карточки */
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.card {
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #222;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    background-color: #fff;
+}
+
+.card-content {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card .card-title {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 10px;
+    padding: 0;
+    border: none;
+    text-transform: none;
+}
+
+.card-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.card-title a:hover {
+    text-decoration: underline;
+}
+
+.card .price {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1bb628;
+    margin-bottom: 15px;
+}
+
+/* 6. Кнопки*/
+.btn {
+    display: inline-block;
+    background-color: #2b2b2b;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 20px;
+    text-align: center;
+    border-radius: 5px;
+    margin-top: auto;
+    transition: background 0.3s;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.btn:hover,
+.btn.added {
+    background-color: #138020;
+}
+
+.btn-small {
+    padding: 2px 10px;
+    font-size: 16px;
+    margin-top: 0;
+}
+
+/*  7. Фильтры */
+.filter-panel {
+    margin: 10px 0 20px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.filter-field label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.filter-panel input,
+.filter-panel select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 16px;
+    background-color: #fff;
+    color: #000;
+    min-width: 200px;
+}
+
+.empty-msg {
+    margin: 20px 0;
+    color: #ccc;
+}
+
+/* 8. Страница товара */
+.item-detail {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.item-image {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.item-info {
+    flex: 1;
+    min-width: 280px;
+}
+
+.item-price {
+    margin-bottom: 10px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #1bb628;
+}
+
+.item-subtitle {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.item-info ul {
+    margin-left: 20px;
+}
+
+.item-description {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* 9. Корзина */
+.table-wrap {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #000;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #1bb628;
+}
+
+th {
+    background-color: #1a1a1a;
+    color: #fff;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-bold {
+    font-weight: bold;
+}
+
+.total-price {
+    font-weight: bold;
+    color: #1bb628;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 10. Формы*/
+.form-group {
+    margin-bottom: 15px;
+    max-width: 500px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 16px;
+    background-color: #fff;
+    color: #000;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+    border: 2px solid #ff4500;
+}
+
+.error-msg {
+    color: #ff8a65;
+    font-size: 13px;
+    display: block;
+    margin-top: 5px;
+    min-height: 18px;
+}
+
+.success-msg {
+    color: #4cd95a;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* 11. Подвал  */
+footer {
+    background-color: #1a1a1a;
+    color: #aaa;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* 12. Адаптивность */
+@media (max-width: 768px) {
+    .header_container {
+        flex-direction: column;
+    }
+
+    .header_list {
+        justify-content: center;
+        gap: 8px 18px;
+    }
+
+    .items-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-panel {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-panel input,
+    .filter-panel select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .btn-small {
+        width: auto;
+    }
+}
+
+/* 13. Данные из базы: метки, характеристики, заказы */
+.card-meta {
+    margin-bottom: 8px;
+    color: #cfcfcf;
+    font-size: 14px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    background: #138020;
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.item-info .badge {
+    margin-bottom: 15px;
+}
+
+.status-msg {
+    margin: 20px 0;
+}
+
+.notice {
+    margin: 10px 0 20px;
+    padding: 12px 20px;
+    background-color: #1a1a1a;
+    border-left: 4px solid #1bb628;
+    border-radius: 8px;
+}
+
+.notice summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.notice ul {
+    margin: 10px 0 0 20px;
+}
+
+.order-card {
+    margin-top: 20px;
+    padding: 15px 20px;
+    background: #000;
+    border: 1px solid #222;
+    border-left: 4px solid #1bb628;
+    border-radius: 8px;
+}
+
+.order-card h3 {
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.order-card ul {
+    margin: 8px 0 8px 20px;
+}
+
+.order-card p {
+    margin-bottom: 6px;
+}

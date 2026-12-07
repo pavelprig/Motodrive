@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoDrive — Корзина</title>
+    <link rel="icon" type="image/png" href="images/fav.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header_container">
+            <a class="header_nav" href="index.html"><img src="images/logo.png" alt="Логотип MotoDrive"></a>
+            <nav aria-label="Основное меню">
+                <ul class="header_list">
+                    <li class="header_list-item"><a href="index.html">Главная</a></li>
+                    <li class="header_list-item"><a href="catalog.html">Каталог</a></li>
+                    <li class="header_list-item"><a href="action.html" aria-current="page">Корзина</a> <span class="cart-count" id="cart-count" hidden>0</span></li>
+                    <li class="header_list-item"><a href="contacts.html">Контакты</a></li>
+                    <li class="header_list-item"><a href="login.html" id="auth-link">Войти</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h1>Ваша корзина</h1>
+        <p id="cart-status" class="status-msg is-loading" role="status">Загрузка корзины…</p>
+        <p id="cart-empty" class="empty-msg" hidden>Корзина пуста. Добавьте товары в <a href="catalog.html">каталоге</a>.</p>
+        <p id="order-success" class="success-msg" role="status" hidden></p>
+
+        <div class="table-wrap" id="cart-wrap" hidden>
+            <table id="cart-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Товар</th>
+                        <th scope="col">Количество</th>
+                        <th scope="col">Цена</th>
+                        <th scope="col">Итого</th>
+                        <th scope="col"><span class="visually-hidden">Действия</span></th>
+                    </tr>
+                </thead>
+                <tbody id="cart-body"></tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="text-right text-bold">Общая сумма:</td>
+                        <td class="total-price" id="cart-total">0 ₽</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <section aria-labelledby="checkout-title" id="checkout" hidden>
+            <h2 class="section-title" id="checkout-title">Оформление заказа</h2>
+            <p id="checkout-login" class="empty-msg" hidden>
+                Чтобы оформить заказ, <a href="login.html?next=action.html">войдите</a>
+                или <a href="register.html">зарегистрируйтесь</a>.
+            </p>
+            <form id="order-form" novalidate hidden>
+                <div class="form-group">
+                    <label for="recipient_name">Получатель:</label>
+                    <input type="text" id="recipient_name" name="recipient_name" autocomplete="name" aria-describedby="recipient_name-error">
+                    <span class="error-msg" id="recipient_name-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон:</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+7 928 123-45-67" autocomplete="tel" aria-describedby="phone-error">
+                    <span class="error-msg" id="phone-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="address">Адрес доставки:</label>
+                    <input type="text" id="address" name="address" placeholder="Город, улица, дом" autocomplete="street-address" aria-describedby="address-error">
+                    <span class="error-msg" id="address-error"></span>
+                </div>
+                <p class="error-msg" id="form-error" role="alert"></p>
+                <button type="submit" class="btn" id="order-button">Оформить заказ</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MotoDrive. Все права защищены.</p>
+    </footer>
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoDrive — Товар</title>
+    <link rel="icon" type="image/png" href="images/fav.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header_container">
+            <a class="header_nav" href="index.html"><img src="images/logo.png" alt="Логотип MotoDrive"></a>
+            <nav aria-label="Основное меню">
+                <ul class="header_list">
+                    <li class="header_list-item"><a href="index.html">Главная</a></li>
+                    <li class="header_list-item"><a href="catalog.html" aria-current="page">Каталог</a></li>
+                    <li class="header_list-item"><a href="action.html">Корзина</a> <span class="cart-count" id="cart-count" hidden>0</span></li>
+                    <li class="header_list-item"><a href="contacts.html">Контакты</a></li>
+                    <li class="header_list-item"><a href="login.html" id="auth-link">Войти</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h1 id="item-title">Товар</h1>
+        <p id="item-status" class="status-msg is-loading" role="status">Загрузка товара…</p>
+        <article class="item-detail" id="item-root" hidden></article>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MotoDrive. Все права защищены.</p>
+    </footer>
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>
